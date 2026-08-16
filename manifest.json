@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "JWT Encoder / Decoder",
+  "version": "1.0.0",
+  "description": "Encode and decode JSON Web Tokens directly from a Chrome popup. All processing is performed locally in the browser.",
+  "action": {
+    "default_title": "JWT Encoder / Decoder",
+    "default_popup": "popup.html"
+  },
+  "permissions": []
+}

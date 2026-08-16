@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JWT Encoder / Decoder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <h1>JWT Tool</h1>
+        <p>Encode & decode locally</p>
+      </div>
+      <span class="badge">LOCAL</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="decode">Decode</button>
+      <button class="tab" data-tab="encode">Encode</button>
+    </div>
+
+    <section id="decode" class="panel active">
+      <label for="decodeToken">JWT Token</label>
+      <textarea id="decodeToken" class="mono token-input" spellcheck="false"
+        placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+
+      <div class="actions">
+        <button id="decodeBtn" class="primary">Decode</button>
+        <button id="clearDecodeBtn" class="secondary">Clear</button>
+      </div>
+
+      <div id="decodeStatus" class="status"></div>
+
+      <div class="result-grid">
+        <div class="field">
+          <div class="field-head"><label>Header</label><button class="copy" data-copy="decodedHeader">Copy</button></div>
+          <pre id="decodedHeader">{}</pre>
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label>Payload</label>
+            <div class="field-actions">
+              <button class="copy" data-copy="decodedPayload">Copy</button>
+              <button id="downloadPayloadTree" class="download" title="Download Payload as JSON Tree HTML">Download</button>
+            </div>
+          </div>
+          <pre id="decodedPayload">{}</pre>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label>Signature</label><button class="copy" data-copy="decodedSignature">Copy</button></div>
+        <pre id="decodedSignature"></pre>
+      </div>
+    </section>
+
+    <section id="encode" class="panel">
+      <div class="two-col">
+        <div>
+          <label for="algorithm">Algorithm</label>
+          <select id="algorithm">
+            <option value="HS256">HS256</option>
+            <option value="HS384">HS384</option>
+            <option value="HS512">HS512</option>
+          </select>
+        </div>
+        <div>
+          <label for="secret">Secret</label>
+          <input id="secret" type="password" placeholder="Signing secret">
+        </div>
+      </div>
+
+      <label for="encodeHeader">Header JSON</label>
+      <textarea id="encodeHeader" class="mono json-input">{
+  "alg": "HS256",
+  "typ": "JWT"
+}</textarea>
+
+      <label for="encodePayload">Payload JSON</label>
+      <textarea id="encodePayload" class="mono json-input">{
+  "sub": "1234567890",
+  "name": "John Doe",
+  "iat": 1516239022
+}</textarea>
+
+      <div class="actions">
+        <button id="encodeBtn" class="primary">Encode & Sign</button>
+        <button id="clearEncodeBtn" class="secondary">Clear</button>
+      </div>
+
+      <div id="encodeStatus" class="status"></div>
+
+      <div class="field">
+        <div class="field-head"><label>JWT Result</label><button class="copy" data-copy="encodedToken">Copy</button></div>
+        <textarea id="encodedToken" class="mono output" readonly></textarea>
+      </div>
+    </section>
+
+    <footer>JWT processing is performed locally. Tokens are not sent to a server.</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
